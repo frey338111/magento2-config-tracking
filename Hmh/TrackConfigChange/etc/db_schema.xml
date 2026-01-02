@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="hmh_config_change_log" resource="default" engine="innodb" comment="HMH Config Change Log">
+        <column xsi:type="int" name="id" padding="11" unsigned="true" nullable="false" identity="true" comment="ID"/>
+        <column xsi:type="varchar" name="user_name" length="255" nullable="false" comment="User Name"/>
+        <column xsi:type="varchar" name="config_path" length="255" nullable="false" comment="Config Path"/>
+        <column xsi:type="varchar" name="config_label" length="255" nullable="false" comment="Config Label"/>
+        <column xsi:type="int" name="website_id" nullable="false" default="0" comment="Website ID"/>
+        <column xsi:type="int" name="store_id" nullable="false" default="0" comment="Store ID"/>
+        <column xsi:type="text" name="old_value" nullable="true" comment="Old Config Value"/>
+        <column xsi:type="text" name="new_value" nullable="true" comment="New Config Value"/>
+        <column xsi:type="varchar" name="status" length="8" nullable="false" default="pending" comment="Status"/>
+        <column xsi:type="timestamp" name="timestamp" nullable="false" default="CURRENT_TIMESTAMP" on_update="false" comment="Created At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <index referenceId="HMH_CONFIG_CHANGE_LOG_CONFIG_PATH" indexType="btree">
+            <column name="config_path"/>
+        </index>
+        <index referenceId="HMH_CONFIG_CHANGE_LOG_WEBSITE_ID" indexType="btree">
+            <column name="website_id"/>
+        </index>
+        <index referenceId="HMH_CONFIG_CHANGE_LOG_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+    </table>
+</schema>

@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Hmh_TrackConfigChange::site_monitor_tools"
+             title="Site Monitor Tools"
+             module="Hmh_TrackConfigChange"
+             sortOrder="90"
+             parent="Magento_Reports::report"
+             resource="Hmh_TrackConfigChange::site_monitor_tools"/>
+        <add id="Hmh_TrackConfigChange::config_change_log"
+             title="Config Change Tracking"
+             module="Hmh_TrackConfigChange"
+             sortOrder="10"
+             parent="Hmh_TrackConfigChange::site_monitor_tools"
+             action="hmh_trackconfigchange/log/index"
+             resource="Hmh_TrackConfigChange::config_change_log"/>
+    </menu>
+</config>

@@ -1,0 +1,106 @@
+<?xml version="1.0"?>
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">hmh_config_change_log_listing.hmh_config_change_log_listing_data_source</item>
+        </item>
+    </argument>
+    <settings>
+        <spinner>hmh_config_change_log_columns</spinner>
+        <deps>
+            <dep>hmh_config_change_log_listing.hmh_config_change_log_listing_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="hmh_config_change_log_listing_data_source" component="Magento_Ui/js/grid/provider">
+        <settings>
+            <updateUrl path="mui/index/render"/>
+            <storageConfig>
+                <param name="indexField" xsi:type="string">id</param>
+            </storageConfig>
+        </settings>
+        <dataProvider class="Hmh\TrackConfigChange\Ui\DataProvider\ConfigChangeLogDataProvider" name="hmh_config_change_log_listing_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <listingToolbar name="listing_top">
+        <filters name="listing_filters">
+            <filterSelect name="website_id" provider="${ $.parentName }">
+                <settings>
+                    <options class="Magento\Store\Model\ResourceModel\Website\Collection"/>
+                    <caption translate="true">All Websites</caption>
+                    <label translate="true">Website</label>
+                    <dataScope>website_id</dataScope>
+                </settings>
+            </filterSelect>
+            <filterSelect name="store_id" provider="${ $.parentName }">
+                <settings>
+                    <options class="Magento\Store\Ui\Component\Listing\Column\Store\Options"/>
+                    <caption translate="true">All Store Views</caption>
+                    <label translate="true">Store</label>
+                    <dataScope>store_id</dataScope>
+                </settings>
+            </filterSelect>
+        </filters>
+        <paging name="listing_paging"/>
+    </listingToolbar>
+    <columns name="hmh_config_change_log_columns">
+        <column name="timestamp" class="Magento\Ui\Component\Listing\Columns\Date">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Time</label>
+                <sortable>false</sortable>
+            </settings>
+        </column>
+
+        <column name="timestamp" class="Magento\Ui\Component\Listing\Columns\Date">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Created At</label>
+                <sortable>false</sortable>
+            </settings>
+        </column>
+        <column name="user_name" >
+            <settings>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <label translate="true">User Name</label>
+                <sortable>false</sortable>
+                <options class="Hmh\TrackConfigChange\Model\Source\AdminUserOptions"/>
+            </settings>
+        </column>
+        <column name="config_path" class="Hmh\TrackConfigChange\Ui\Component\Listing\Column\ConfigPathLabel">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Config</label>
+                <bodyTmpl>ui/grid/cells/html</bodyTmpl>
+                <sortable>false</sortable>
+            </settings>
+        </column>
+        <column name="website_name">
+            <settings>
+                <label translate="true">Website</label>
+                <sortable>false</sortable>
+            </settings>
+        </column>
+        <column name="store_id" class="Magento\Store\Ui\Component\Listing\Column\Store">
+            <settings>
+                <label translate="true">Store</label>
+                <sortable>false</sortable>
+            </settings>
+        </column>
+        <column name="old_value" class="Hmh\TrackConfigChange\Ui\Component\Listing\Column\OldValueRenderer">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Value Change</label>
+                <bodyTmpl>ui/grid/cells/html</bodyTmpl>
+                <sortable>false</sortable>
+            </settings>
+        </column>
+    </columns>
+</listing>
